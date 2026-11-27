@@ -572,17 +572,7 @@ footer span { margin-left: 6px; opacity: 0.92; }
 }
 .sky-toggle:hover { background: rgba(255, 255, 255, 0.3); }
 
-.private-settings { margin-top: 10px; font-size: 12px; color: #f4fbe9; }
-.private-settings > summary { cursor: pointer; width: fit-content; min-height: 30px; padding-block: 5px; font-weight: 500; text-shadow: 0 1px 2px rgba(28, 56, 16, 0.35); }
-.private-settings[open] { background: #ffffff; color: var(--text); border-radius: 10px; padding: 12px 16px; max-width: 620px; box-shadow: 0 6px 20px rgba(34, 59, 22, 0.14); }
-.private-settings[open] > summary { color: var(--text); text-shadow: none; }
-.private-settings-body p { margin-bottom: 10px; }
-.private-settings-body label { display: block; font-weight: 500; }
-.private-settings-body input { height: auto; min-height: 44px; padding-block: 8px; }
-.private-settings-body button { font: inherit; min-height: 36px; padding: 6px 10px; border: 1px solid #d4e8c4; border-radius: 6px; background: #f0f8e8; color: var(--grass-dark); cursor: pointer; }
-.private-connect, .archive-jump { font-family: inherit; cursor: pointer; }
-#privateStatus { margin: 10px 0 0; }
-#privateStatus:empty { display: none; }
+.archive-jump { font-family: inherit; cursor: pointer; }
 
 @media (max-width: 1099px) {
   .container { max-width: 860px; }

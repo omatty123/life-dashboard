@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261127b">
+  <link rel="stylesheet" href="styles.css?v=20261127c">
 </head>
 <body>
   <div class="sun" aria-hidden="true"></div>
@@ -88,20 +88,9 @@
       <div>Make yourself at home. <span>Star any project to pin it, press / to search, or drag rows to reorder (Alt + ↑ / ↓).</span></div>
       <button type="button" class="sky-toggle" id="skyToggle">Pause sky</button>
     </footer>
-    <details class="private-settings" id="privateSettings">
-      <summary>Private links <span id="privateCount"></span></summary>
-      <div class="private-settings-body">
-        <p>Import your private-links file once in each browser. Destinations stay in this browser; each site keeps its own sign-in.</p>
-        <label for="privateFile">Choose your private-links file</label>
-        <input type="file" id="privateFile" accept="application/json,.json">
-        <button type="button" id="forgetPrivate">Forget private links in this browser</button>
-        <p id="privateStatus" role="status" aria-live="polite"></p>
-      </div>
-    </details>
     <p class="sr-only" id="orderStatus" role="status" aria-live="polite"></p>
   </main>
 
-  <script src="dashboard.js?v=20261127"></script>
   <script>
     // ---- Coming Up: edit this array to add/remove milestones ----
     const milestones = [
@@ -163,8 +152,9 @@
     renderMilestones();
 
     const projects = [
-      { id: "teaching-hq", private: true, name: "Teaching HQ", subtitle: "Today's Desk & General", category: "teaching", links: [
-        { label: "private" }
+      { id: "teaching-hq", name: "Teaching HQ", subtitle: "Today's Desk & General", category: "teaching", links: [
+        { label: "open", url: "https://teaching-hq.pages.dev/", icon: "globe" },
+        { label: "HIST 213", url: "https://teaching-hq.pages.dev/winter-2027/hist-213/", icon: "globe" }
       ]},
       { id: "teaching-site", name: "Course Site", subtitle: "Winter 2027 onward", category: "teaching", links: [
         { label: "site", url: "https://omatty123.github.io/teaching-site/", icon: "globe" },
@@ -175,16 +165,16 @@
         { label: "cabinet", url: "https://doryang.pages.dev/cabinet.html", icon: "folder" },
         { label: "all", action: "open-teaching-archive" }
       ]},
-      { id: "hist213", archived: true, private: true, name: "HIST 213", subtitle: "Winter 2026", category: "teaching", links: [
-        { label: "private" }
+      { id: "hist213", archived: true, name: "HIST 213", subtitle: "Winter 2026", category: "teaching", links: [
+        { label: "dashboard", url: "https://teaching-fall-2026-roster.pages.dev/instructor/hist213/", icon: "globe" }
       ]},
       { id: "chja370", archived: true, name: "EAST 370", category: "teaching", links: [
         { label: "web", url: "https://omatty123.github.io/east370-site/", icon: "globe" },
         { label: "doc", url: "https://docs.google.com/document/d/10NoIMoM1vxWNxxIJIPYsjhF1QkpYeOI6qBvjbk0CW9k/edit?tab=t.0", icon: "doc" },
         { label: "syllabus", url: "https://docs.google.com/document/d/1pe6TGFP7j74LkN62yXIgCsXP8-mQsPtPg4SqCZvGILo/edit?tab=t.0", icon: "doc" }
       ]},
-      { id: "teaching-today", archived: true, private: true, name: "Teaching", subtitle: "Today", category: "teaching", links: [
-        { label: "private" }
+      { id: "teaching-today", archived: true, name: "Teaching", subtitle: "Today", category: "teaching", links: [
+        { label: "Spring HQ", url: "https://teaching-fall-2026-roster.pages.dev/instructor/teaching-today/spring-2026/", icon: "globe" }
       ]},
       { id: "korean-study", archived: true, name: "Korean", subtitle: "Ind. Study", category: "teaching", links: [
         { label: "site", url: "https://omatty123.github.io/korean-independent-study/", icon: "globe" },
@@ -198,11 +188,12 @@
         { label: "site", url: "https://omatty123.github.io/teaching-fall-2026/", icon: "globe" },
         { label: "repo", url: "https://github.com/omatty123/teaching-fall-2026", icon: "github" }
       ]},
-      { id: "teaching-fall-2026-roster", archived: true, private: true, name: "Fall 2026 HQ", subtitle: "Access-gated", category: "teaching", links: [
-        { label: "private" }
+      { id: "teaching-fall-2026-roster", archived: true, name: "Fall 2026 HQ", subtitle: "Access-gated", category: "teaching", links: [
+        { label: "Fall HQ", url: "https://teaching-fall-2026-roster.pages.dev/instructor/fall-2026/", icon: "globe" },
+        { label: "rosters", url: "https://teaching-fall-2026-roster.pages.dev/", icon: "globe" }
       ]},
       { id: "fall-2026-workspace", archived: true, private: true, name: "Fall Workspace", subtitle: "Course Materials", category: "teaching", links: [
-        { label: "private" }
+        { label: "private repo" }
       ]},
       { id: "montafon", name: "Montafon", subtitle: "Moonlight", category: "translation", links: [
         { label: "site", url: "https://omatty123.github.io/MontafonMoonlight/", icon: "globe" },
@@ -289,8 +280,8 @@
       { id: "pro-translation", name: "Translator", subtitle: "BIO", category: "translation", links: [
         { label: "site", url: "https://banglangdang.vercel.app/", icon: "globe" }
       ]},
-      { id: "dunes-translator", private: true, name: "Dunes Translator", subtitle: "Private Machine", category: "translation", links: [
-        { label: "private" }
+      { id: "dunes-translator", name: "Dunes Translator", subtitle: "Private Machine", category: "translation", links: [
+        { label: "reader", url: "https://dunes-translator.pages.dev/", icon: "globe" }
       ]},
       { id: "filing-case", name: "Filing Case", subtitle: "Everything", category: "misc", links: [
         { label: "open", url: "https://doryang.pages.dev/cabinet.html", icon: "folder" },
@@ -395,8 +386,6 @@
       ]}
     ];
 
-    connectPrivateLinks(projects);
-
     const categoryLabels = {
       teaching: { name: "Teaching", emoji: "📚" },
       translation: { name: "Translation", emoji: "🌏" },
@@ -490,8 +479,6 @@
                     ? `<a href="${l.url}" target="_blank" rel="noopener" class="link" aria-label="${p.name}${p.subtitle ? ` ${p.subtitle}` : ''} — ${l.label} (opens in a new tab)">${l.label}</a>`
                     : l.action === 'open-teaching-archive'
                       ? `<button type="button" class="link archive-jump" aria-label="Show all archived teaching courses in Treasure Chest">${l.label}</button>`
-                    : l.label === 'private'
-                      ? `<button type="button" class="link private-connect" aria-label="Connect ${p.name} private links">private</button>`
                       : `<span class="link link--status" aria-label="${l.label} project">${l.label}</span>`
                   ).join('')}
                 </div>
@@ -514,7 +501,7 @@
         if (primary) {
           return `<a class="pin-chip" href="${primary.url}" target="_blank" rel="noopener"><span class="pin-star" aria-hidden="true">★</span>${p.name}${sub}</a>`;
         }
-        return `<button type="button" class="pin-chip private-connect"><span class="pin-star" aria-hidden="true">★</span>${p.name}${sub}</button>`;
+        return `<span class="pin-chip"><span class="pin-star" aria-hidden="true">★</span>${p.name}${sub}</span>`;
       }).join('');
     }
 
@@ -554,7 +541,6 @@
 
     const chestCount = projects.filter(p => p.archived).length;
     render();
-    bindPrivateSettings(projects, () => { render(); filterProjects(); });
 
     function filterProjects() {
       const query = search.value.trim().toLocaleLowerCase();
