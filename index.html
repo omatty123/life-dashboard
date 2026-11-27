@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=restore-flow-20260906">
+  <link rel="stylesheet" href="styles.css?v=20261127">
 </head>
 <body>
   <div class="sun" aria-hidden="true"></div>
@@ -66,13 +66,14 @@
     <p class="sr-only" id="orderStatus" role="status" aria-live="polite"></p>
   </main>
 
-  <script src="dashboard.js?v=restore-flow-20260906"></script>
+  <script src="dashboard.js?v=20261127"></script>
   <script>
     // ---- Coming Up: edit this array to add/remove milestones ----
     const milestones = [
-      { date: "2026-03-13", name: "Winter term ends" },
-      { date: "2026-03-16", name: "Neenah Club talk", url: "https://omatty123.github.io/neenah-korea/" },
-      { date: "2026-03-22", name: "Madison trip", url: "https://omatty123.github.io/gye-travel-fund/madison.html" },
+      { date: "2027-01-04", name: "Winter term begins", url: "https://omatty123.github.io/teaching-site/" },
+      { date: "2027-01-05", name: "HIST 213 first class", url: "https://omatty123.github.io/teaching-site/winter-2027/hist-213/" },
+      { date: "2027-02-11", name: "Mid-Term Reading Period" },
+      { date: "2027-03-12", name: "Winter term ends" },
     ];
 
     function renderMilestones() {
@@ -127,7 +128,19 @@
     renderMilestones();
 
     const projects = [
-      { id: "hist213", private: true, name: "HIST 213", subtitle: "East Asia", category: "teaching", links: [
+      { id: "teaching-hq", private: true, name: "Teaching HQ", subtitle: "Today's Desk & General", category: "teaching", links: [
+        { label: "private" }
+      ]},
+      { id: "teaching-site", name: "Course Site", subtitle: "Winter 2027 onward", category: "teaching", links: [
+        { label: "site", url: "https://omatty123.github.io/teaching-site/", icon: "globe" },
+        { label: "repo", url: "https://github.com/omatty123/teaching-site", icon: "github" }
+      ]},
+      { id: "teaching-archive", name: "Teaching Archive", subtitle: "Past terms & tools", category: "teaching", links: [
+        { label: "Fall 2026", url: "https://omatty123.github.io/teaching-fall-2026/", icon: "globe" },
+        { label: "cabinet", url: "https://doryang.pages.dev/cabinet.html", icon: "folder" },
+        { label: "all", action: "open-teaching-archive" }
+      ]},
+      { id: "hist213", archived: true, private: true, name: "HIST 213", subtitle: "Winter 2026", category: "teaching", links: [
         { label: "private" }
       ]},
       { id: "chja370", archived: true, name: "EAST 370", category: "teaching", links: [
@@ -146,14 +159,14 @@
         { label: "site", url: "https://omatty123.github.io/Modern-Korea-through-Lit-and-Film/", icon: "globe" },
         { label: "repo", url: "https://github.com/omatty123/Modern-Korea-through-Lit-and-Film", icon: "github" }
       ]},
-      { id: "teaching-fall-2026", name: "Fall 2026", subtitle: "course site", category: "teaching", links: [
+      { id: "teaching-fall-2026", archived: true, name: "Fall 2026", subtitle: "course site", category: "teaching", links: [
         { label: "site", url: "https://omatty123.github.io/teaching-fall-2026/", icon: "globe" },
         { label: "repo", url: "https://github.com/omatty123/teaching-fall-2026", icon: "github" }
       ]},
-      { id: "teaching-fall-2026-roster", private: true, name: "Teaching HQ", subtitle: "Access-gated", category: "teaching", links: [
+      { id: "teaching-fall-2026-roster", archived: true, private: true, name: "Fall 2026 HQ", subtitle: "Access-gated", category: "teaching", links: [
         { label: "private" }
       ]},
-      { id: "fall-2026-workspace", private: true, name: "Fall Workspace", subtitle: "Course Materials", category: "teaching", links: [
+      { id: "fall-2026-workspace", archived: true, private: true, name: "Fall Workspace", subtitle: "Course Materials", category: "teaching", links: [
         { label: "private" }
       ]},
       { id: "montafon", name: "Montafon", subtitle: "Moonlight", category: "translation", links: [
@@ -284,13 +297,13 @@
       { id: "platebook-maker", archived: true, name: "Platebook", subtitle: "Maker", category: "teaching", links: [
         { label: "tool", url: "https://omatty123.github.io/Platebook-Maker/", icon: "globe" }
       ]},
-      { id: "wujia", name: "Five Houses", subtitle: "Philosophy Matrix", category: "teaching", links: [
+      { id: "wujia", archived: true, name: "Five Houses", subtitle: "Philosophy Matrix", category: "teaching", links: [
         { label: "site", url: "https://omatty123.github.io/wujia/", icon: "globe" }
       ]},
-      { id: "shui", name: "水 Shui", subtitle: "Water in Chinese Philosophy", category: "teaching", links: [
+      { id: "shui", archived: true, name: "水 Shui", subtitle: "Water in Chinese Philosophy", category: "teaching", links: [
         { label: "site", url: "https://omatty123.github.io/shui/", icon: "globe" }
       ]},
-      { id: "h2o", name: "H2O", subtitle: "Water in 45 Languages", category: "teaching", links: [
+      { id: "h2o", archived: true, name: "H2O", subtitle: "Water in 45 Languages", category: "teaching", links: [
         { label: "site", url: "https://omatty123.github.io/h2o/", icon: "globe" }
       ]},
       { id: "dashboard-template", archived: true, name: "Dashboard", subtitle: "Template (archived)", category: "teaching", links: [
@@ -377,6 +390,8 @@
                 <div class="project-links">
                   ${p.links.map(l => l.url
                     ? `<a href="${l.url}" target="_blank" rel="noopener" class="link" aria-label="${p.name}${p.subtitle ? ` ${p.subtitle}` : ''} — ${l.label} (opens in a new tab)">${l.label}</a>`
+                    : l.action === 'open-teaching-archive'
+                      ? `<button type="button" class="link archive-jump" aria-label="Show all archived teaching courses in Treasure Chest">${l.label}</button>`
                     : l.label === 'private'
                       ? `<button type="button" class="link private-connect" aria-label="Connect ${p.name} private links">private</button>`
                       : `<span class="link link--status" aria-label="${l.label} project">${l.label}</span>`
@@ -450,6 +465,14 @@
     search.addEventListener('input', filterProjects);
     search.addEventListener('keydown', e => {
       if (e.key === 'Escape') { search.value = ''; filterProjects(); }
+    });
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.archive-jump')) return;
+      search.value = 'teaching';
+      filterProjects();
+      const chest = document.getElementById('treasure');
+      chest.open = true;
+      chest.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     filterProjects();
 

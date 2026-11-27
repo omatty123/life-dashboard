@@ -127,7 +127,7 @@ footer span { margin-left: 6px; }
 .private-settings-body label { display: block; font-weight: 500; }
 .private-settings-body input { height: auto; min-height: 44px; padding-block: 8px; }
 .private-settings-body button { font: inherit; min-height: 36px; padding: 6px 10px; border: 1px solid #d4e8c4; border-radius: 5px; background: #f0f8e8; color: var(--grass-dark); cursor: pointer; }
-.private-connect { font-family: inherit; cursor: pointer; }
+.private-connect, .archive-jump { font-family: inherit; cursor: pointer; }
 #privateStatus { margin: 10px 0 0; }
 #privateStatus:empty { display: none; }
 .treasure { margin-top: 20px; background: #fffffff2; border-radius: 14px; padding: 0 16px; box-shadow: 0 5px 20px #2d4a1c26; --accent: #7a5c2e; }

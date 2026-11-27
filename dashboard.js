@@ -1,6 +1,6 @@
 // Browser-local private destinations augment the original compact launcher.
 const privateKey = 'life-dashboard-private-links-v1';
-const privateProjects = new Set(['hist213', 'teaching-today', 'teaching-fall-2026-roster', 'fall-2026-workspace', 'dunes-translator', 'banglangdang-reunion-2026']);
+const privateProjects = new Set(['teaching-hq', 'hist213', 'teaching-today', 'teaching-fall-2026-roster', 'fall-2026-workspace', 'dunes-translator', 'banglangdang-reunion-2026']);
 let privateLinks = {};
 const defaultPrivateLinks = new Map();
 function validatePrivateLinks(value) {

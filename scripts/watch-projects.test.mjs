@@ -16,12 +16,15 @@ const boardProjects = parseBoardProjects(
 );
 
 test("parses the current board project registry", () => {
-  assert.equal(boardProjects.length, 54);
+  assert.equal(boardProjects.length, 66);
   const signals = collectBoardSignals(boardProjects);
   assert(signals.repos.has("omatty123/lin-desk"));
+  assert(signals.repos.has("omatty123/teaching-site"));
+  assert(signals.ids.has("teaching-hq"));
+  assert(signals.ids.has("teaching-archive"));
   assert(signals.ids.has("no-time-left"));
   assert(signals.ids.has("teaching-fall-2026"));
-  assert(signals.ids.has("cabin-dashboard"));
+  assert(signals.ids.has("the-cabin"));
   assert(signals.ids.has("dunes-translator"));
   assert(signals.ids.has("korea-2026"));
   assert(signals.ids.has("paris-2026"));
