@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261127">
+  <link rel="stylesheet" href="styles.css?v=20261127b">
 </head>
 <body>
   <div class="sun" aria-hidden="true"></div>
@@ -28,6 +28,19 @@
     <div class="cloud cloud-2"></div>
     <div class="cloud cloud-3"></div>
   </div>
+  <div class="meadow-horizon" aria-hidden="true">
+    <svg viewBox="0 0 1440 220" preserveAspectRatio="none" focusable="false">
+      <path fill="#95cf70" d="M0,130 C220,76 430,84 690,124 C950,164 1180,72 1440,108 L1440,220 L0,220 Z"/>
+      <path fill="#78bc4c" d="M0,152 C260,116 490,158 780,136 C1050,116 1250,148 1440,128 L1440,220 L0,220 Z"/>
+      <g fill="#4c8c2c" opacity="0.65">
+        <polygon points="56,144 68,112 80,144"/>
+        <polygon points="84,148 94,122 104,148"/>
+        <polygon points="1352,138 1365,104 1378,138"/>
+        <polygon points="1382,143 1392,118 1402,143"/>
+      </g>
+      <path fill="#5ea534" d="M0,176 C310,148 560,188 870,166 C1120,148 1290,174 1440,162 L1440,220 L0,220 Z"/>
+    </svg>
+  </div>
 
   <main class="container" id="main">
     <header>
@@ -35,24 +48,46 @@
         <h1>Life Dashboard<span class="title-dot" aria-hidden="true">.</span></h1>
         <p class="tagline">Teaching, translation, family &amp; everything in between.</p>
       </div>
-      <time id="today" class="today"></time>
+      <div class="header-meta">
+        <time id="today" class="meta-pill"></time>
+        <a id="liveWeatherPill" class="meta-pill" href="https://omatty123.github.io/fox-valley-weather/" target="_blank" rel="noopener" hidden>
+          <strong id="wxTemp"></strong>
+          <span id="wxDetail"></span>
+        </a>
+      </div>
     </header>
+
     <div class="toolbar">
-      <div class="search-field">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-        <label class="sr-only" for="projectSearch">Find a project</label>
-        <input type="search" id="projectSearch" placeholder="Find a project…" autocomplete="off" aria-controls="categories">
+      <div class="toolbar-left">
+        <div class="search-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <label class="sr-only" for="projectSearch">Find a project</label>
+          <input type="search" id="projectSearch" placeholder="Find a project…" autocomplete="off" aria-controls="categories">
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        </div>
+        <div class="cat-filters" id="catFilters" role="group" aria-label="Filter by category"></div>
       </div>
       <span class="project-count" id="projectCount" role="status" aria-live="polite"></span>
     </div>
+
+    <div class="pinned-strip" id="pinnedStrip" hidden></div>
     <div class="coming-up" id="comingUp"></div>
     <div class="categories" id="categories"></div>
+
     <details class="treasure" id="treasure">
       <summary><span aria-hidden="true">🧰</span> Treasure Chest <span class="category-count" id="treasureCount"></span></summary>
+      <div class="treasure-bar">
+        <span>Past terms, finished trips, and earlier builds.</span>
+        <button type="button" class="random-btn" id="randomTreasure"><span aria-hidden="true">🎲</span> Pick a random treasure</button>
+      </div>
       <div class="projects-grid" id="treasureGrid"></div>
     </details>
     <p class="empty-state" id="emptyState" hidden>No projects found. Try another name or category.</p>
-    <footer>Make yourself at home. <span>Drag projects to reorder within a category, or focus a row and use Alt + ↑ / ↓.</span></footer>
+
+    <footer>
+      <div>Make yourself at home. <span>Star any project to pin it, press / to search, or drag rows to reorder (Alt + ↑ / ↓).</span></div>
+      <button type="button" class="sky-toggle" id="skyToggle">Pause sky</button>
+    </footer>
     <details class="private-settings" id="privateSettings">
       <summary>Private links <span id="privateCount"></span></summary>
       <div class="private-settings-body">
@@ -373,7 +408,8 @@
 
     const categoryOrder = ["teaching", "translation", "family", "reading", "creative", "misc"];
 
-    // An unavailable or malformed browser preference must not hide the launcher.
+    // Browser-local project order & pinned favorites.
+    let pinnedIds = [];
     try {
       const order = JSON.parse(localStorage.getItem('life-dashboard-order') || '[]');
       if (Array.isArray(order)) {
@@ -382,22 +418,72 @@
           return (aIdx < 0 ? Infinity : aIdx) - (bIdx < 0 ? Infinity : bIdx) || 0;
         });
       }
-    } catch { /* Keep the default project order. */ }
+      const savedPins = JSON.parse(localStorage.getItem('life-dashboard-pins') || '[]');
+      if (Array.isArray(savedPins)) pinnedIds = savedPins.filter(id => projects.some(p => p.id === id));
+    } catch { /* Keep defaults when browser storage is unavailable. */ }
 
+    function savePins() {
+      try { localStorage.setItem('life-dashboard-pins', JSON.stringify(pinnedIds)); } catch {}
+    }
+
+    // Date & live Appleton weather pill.
     const today = new Date();
     document.getElementById('today').dateTime = today.toLocaleDateString('en-CA');
     document.getElementById('today').textContent = today.toLocaleDateString('en-US', {
       weekday: 'long', month: 'long', day: 'numeric'
     });
+
+    const wmo = { 0:'clear', 1:'mostly clear', 2:'partly cloudy', 3:'overcast', 45:'fog', 48:'fog', 51:'drizzle', 53:'drizzle', 61:'light rain', 63:'rain', 71:'light snow', 73:'snow', 80:'showers', 95:'storms' };
+    if (window.fetch) {
+      fetch('https://api.open-meteo.com/v1/forecast?latitude=44.2619&longitude=-88.4154&current=temperature_2m,weather_code&daily=sunset&temperature_unit=fahrenheit&timezone=America%2FChicago&forecast_days=1')
+        .then(r => r.ok ? r.json() : null)
+        .then(d => {
+          if (!d || !d.current) return;
+          const desc = wmo[d.current.weather_code] || '';
+          let light = '';
+          if (d.daily && d.daily.sunset && d.daily.sunset[0]) {
+            const parts = d.daily.sunset[0].split('T')[1].split(':');
+            light = ` · light until ${(parseInt(parts[0], 10) % 12) || 12}:${parts[1]}`;
+          }
+          document.getElementById('wxTemp').textContent = `${Math.round(d.current.temperature_2m)}°`;
+          document.getElementById('wxDetail').textContent = `${desc || 'Appleton'}${light}`;
+          document.getElementById('liveWeatherPill').hidden = false;
+        }).catch(() => {});
+    }
+
+    // Category filter pills.
+    let activeCategory = 'all';
+    const catFiltersEl = document.getElementById('catFilters');
+    function renderCategoryFilters() {
+      const pills = [`<button type="button" class="cat-pill" data-cat="all" aria-pressed="${activeCategory === 'all'}">All</button>`];
+      categoryOrder.forEach(cat => {
+        const info = categoryLabels[cat];
+        pills.push(`<button type="button" class="cat-pill" data-cat="${cat}" aria-pressed="${activeCategory === cat}">${info.name}</button>`);
+      });
+      catFiltersEl.innerHTML = pills.join('');
+    }
+    renderCategoryFilters();
+    catFiltersEl.addEventListener('click', e => {
+      const btn = e.target.closest('.cat-pill');
+      if (!btn) return;
+      activeCategory = (activeCategory === btn.dataset.cat && btn.dataset.cat !== 'all') ? 'all' : btn.dataset.cat;
+      renderCategoryFilters();
+      filterProjects();
+    });
+
     const search = document.getElementById('projectSearch');
     const columnCount = () => window.matchMedia('(min-width: 1100px)').matches ? 3
       : window.matchMedia('(min-width: 720px)').matches ? 2 : 1;
     let renderedColumns = columnCount();
 
-    const card = p => `
-              <article class="project" draggable="true" tabindex="0" aria-label="${p.name}${p.subtitle ? ` ${p.subtitle}` : ''}" data-id="${p.id}">
+    const card = (p, inChest = false) => {
+      const pinned = pinnedIds.includes(p.id);
+      const catBadge = inChest ? `<span class="chest-cat">${categoryLabels[p.category].name}</span>` : '';
+      return `
+              <article class="project" draggable="${inChest ? 'false' : 'true'}" tabindex="0" aria-label="${p.name}${p.subtitle ? ` ${p.subtitle}` : ''}" data-id="${p.id}">
+                ${inChest ? '' : '<span class="project-grip" aria-hidden="true">⋮</span>'}
                 <div class="project-info">
-                  <div class="project-title">${p.name}${p.subtitle ? ` <span class="project-subtitle">${p.subtitle}</span>` : ''}</div>
+                  <div class="project-title">${p.name}${catBadge}${p.subtitle ? ` <span class="project-subtitle">${p.subtitle}</span>` : ''}</div>
                 </div>
                 <div class="project-links">
                   ${p.links.map(l => l.url
@@ -409,8 +495,28 @@
                       : `<span class="link link--status" aria-label="${l.label} project">${l.label}</span>`
                   ).join('')}
                 </div>
-              </article>
-`;
+                <button type="button" class="pin-btn" data-pin="${p.id}" aria-pressed="${pinned}" aria-label="${pinned ? 'Unpin' : 'Pin'} ${p.name}">${pinned ? '★' : '☆'}</button>
+              </article>`;
+    };
+
+    function renderPinnedStrip() {
+      const strip = document.getElementById('pinnedStrip');
+      const items = pinnedIds.map(id => projects.find(p => p.id === id)).filter(Boolean);
+      if (!items.length) {
+        strip.hidden = true;
+        strip.innerHTML = '';
+        return;
+      }
+      strip.hidden = false;
+      strip.innerHTML = `<span class="pinned-label">Pinned</span>` + items.map(p => {
+        const primary = p.links.find(l => l.url);
+        const sub = p.subtitle ? ` <span class="pin-chip-sub">${p.subtitle}</span>` : '';
+        if (primary) {
+          return `<a class="pin-chip" href="${primary.url}" target="_blank" rel="noopener"><span class="pin-star" aria-hidden="true">★</span>${p.name}${sub}</a>`;
+        }
+        return `<button type="button" class="pin-chip private-connect"><span class="pin-star" aria-hidden="true">★</span>${p.name}${sub}</button>`;
+      }).join('');
+    }
 
     function render() {
       const container = document.getElementById("categories");
@@ -426,6 +532,7 @@
         const info = categoryLabels[cat];
         const section = document.createElement("section");
         section.className = `category category-${cat}`;
+        section.dataset.cat = cat;
         section.setAttribute('aria-labelledby', `heading-${cat}`);
         section.innerHTML = `
           <div class="category-header">
@@ -434,14 +541,15 @@
             <span class="category-count">${grouped[cat].length}</span>
           </div>
           <div class="projects-grid">
-            ${grouped[cat].map(card).join('')}
+            ${grouped[cat].map(p => card(p, false)).join('')}
           </div>`;
         const targetColumn = columnWeights.indexOf(Math.min(...columnWeights));
         columns[targetColumn].appendChild(section);
         columnWeights[targetColumn] += grouped[cat].length + 1;
       });
       const chest = projects.filter(p => p.archived);
-      document.getElementById('treasureGrid').innerHTML = chest.map(card).join('');
+      document.getElementById('treasureGrid').innerHTML = chest.map(p => card(p, true)).join('');
+      renderPinnedStrip();
     }
 
     const chestCount = projects.filter(p => p.archived).length;
@@ -453,8 +561,9 @@
       let count = 0;
       document.querySelectorAll('.project').forEach(el => {
         const project = projects.find(p => p.id === el.dataset.id);
+        const catOk = activeCategory === 'all' || project.category === activeCategory;
         const text = `${project.name} ${project.subtitle || ''} ${categoryLabels[project.category].name}`;
-        el.hidden = !text.toLocaleLowerCase().includes(query);
+        el.hidden = !(catOk && text.toLocaleLowerCase().includes(query));
         if (!el.hidden) count++;
       });
       const treasure = document.getElementById('treasure');
@@ -462,30 +571,100 @@
       document.getElementById('treasureCount').textContent = chestHits;
       treasure.hidden = chestHits === 0;
       if (query) treasure.open = true;
+
+      let visibleCats = 0;
       document.querySelectorAll('.category').forEach(section => {
         const visible = section.querySelectorAll('.project:not([hidden])').length;
         section.hidden = visible === 0;
+        if (visible > 0) visibleCats++;
         section.querySelector('.category-count').textContent = visible;
       });
+      document.getElementById('categories').classList.toggle('is-single', visibleCats === 1);
       document.querySelectorAll('.category-column').forEach(column => {
         column.hidden = !column.querySelector('.category:not([hidden])');
       });
-      document.getElementById('projectCount').textContent = query
+      document.getElementById('projectCount').textContent = (query || activeCategory !== 'all')
         ? `${count} of ${projects.length} projects` : `${projects.length - chestCount} projects · ${categoryOrder.length} categories · ${chestCount} in the chest`;
       document.getElementById('emptyState').hidden = count !== 0;
     }
+
     search.addEventListener('input', filterProjects);
     search.addEventListener('keydown', e => {
-      if (e.key === 'Escape') { search.value = ''; filterProjects(); }
+      if (e.key === 'Escape') {
+        search.value = '';
+        activeCategory = 'all';
+        renderCategoryFilters();
+        filterProjects();
+        search.blur();
+      } else if (e.key === 'Enter') {
+        const firstLink = document.querySelector('.project:not([hidden]) a.link');
+        if (firstLink) firstLink.click();
+      }
     });
+
+    // Global '/' quick-search shortcut.
+    document.addEventListener('keydown', e => {
+      if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName || '')) {
+        e.preventDefault();
+        search.focus();
+        search.select();
+      }
+    });
+
+    // Pin toggle, archive jump, and random treasure spotlight.
     document.addEventListener('click', e => {
-      if (!e.target.closest('.archive-jump')) return;
-      search.value = 'teaching';
-      filterProjects();
-      const chest = document.getElementById('treasure');
-      chest.open = true;
-      chest.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const pinBtn = e.target.closest('[data-pin]');
+      if (pinBtn) {
+        const id = pinBtn.dataset.pin;
+        if (pinnedIds.includes(id)) pinnedIds = pinnedIds.filter(x => x !== id);
+        else pinnedIds.push(id);
+        savePins();
+        document.querySelectorAll(`[data-pin="${id}"]`).forEach(b => {
+          const on = pinnedIds.includes(id);
+          b.setAttribute('aria-pressed', String(on));
+          b.textContent = on ? '★' : '☆';
+          const proj = projects.find(p => p.id === id);
+          if (proj) b.setAttribute('aria-label', `${on ? 'Unpin' : 'Pin'} ${proj.name}`);
+        });
+        renderPinnedStrip();
+        return;
+      }
+      if (e.target.closest('.archive-jump')) {
+        activeCategory = 'teaching';
+        search.value = '';
+        renderCategoryFilters();
+        filterProjects();
+        const chest = document.getElementById('treasure');
+        chest.open = true;
+        chest.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      if (e.target.closest('#randomTreasure')) {
+        const visible = Array.from(document.querySelectorAll('#treasureGrid .project:not([hidden])'));
+        if (!visible.length) return;
+        document.querySelectorAll('.project.is-spotlight').forEach(el => el.classList.remove('is-spotlight'));
+        const pick = visible[Math.floor(Math.random() * visible.length)];
+        pick.classList.add('is-spotlight');
+        pick.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        pick.focus();
+      }
     });
+
+    // Pause / Play drifting sky (WCAG 2.2.2).
+    const skyToggle = document.getElementById('skyToggle');
+    let skyPaused = false;
+    try { skyPaused = localStorage.getItem('life-dashboard-sky-paused') === '1'; } catch {}
+    function applySky() {
+      document.body.classList.toggle('sky-paused', skyPaused);
+      skyToggle.textContent = skyPaused ? 'Play sky' : 'Pause sky';
+    }
+    applySky();
+    skyToggle.addEventListener('click', () => {
+      skyPaused = !skyPaused;
+      try { localStorage.setItem('life-dashboard-sky-paused', skyPaused ? '1' : '0'); } catch {}
+      applySky();
+    });
+
     filterProjects();
 
     function saveOrder() {
