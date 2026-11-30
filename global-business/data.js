@@ -2,86 +2,182 @@ window.STUDY_PLAN = {
   weeks: [
     {
       date: "2027-01-06",
-      title: "Why build a second Wisconsin plant?",
-      read: "Start with Kikkoman’s April 2024 decision. Then read how David Duncombe’s MBA teams chose the measures that would count as success.",
-      task: "Give the case for Jefferson against expanding Walworth or importing more soy sauce. Which cost or sales figure could reverse your recommendation?",
-      output: "A three-sentence recommendation, a measure of success and one question about the earlier BUEN 350 course.",
-      resources: ["kikkoman", "duncombe"]
+      title: "Why make masking-tape paper in Kaukauna?",
+      read: "Hold a roll of masking tape. Read Ahlstrom’s explanation for converting a machine at its Thilmany mill to make the paper beneath the adhesive.",
+      task: "Compare two ways to supply customers in the Americas: make the backing in Kaukauna with pulp from the same mill, or ship it from Europe or Asia. How much of the added 30,000 tons of annual capacity would customers have to buy?",
+      output: "A three-sentence recommendation, the figure you most need from the mill, and a question for David about assessing this case.",
+      resources: ["thilmany", "eagle", "duncombe"]
     },
     {
       date: "2027-01-13",
-      title: "Choose the student reading",
-      read: "Try one passage from Bressler, Dunung and Georgia State against last week’s decision. For two ways to teach it, compare Indiana’s Exxon week with NYU’s Intel class.",
-      task: "Answer the Kikkoman question using one passage. Mark the sentence where the author’s idea actually changes your reasoning. Decide whether that gain justifies the reading time and cost.",
-      output: "A first-choice reading with page or section numbers, plus a free alternative.",
-      resources: ["bressler", "dunung", "gsu", "indiana", "nyu"]
+      title: "Choose a reading that explains the Kaukauna decision",
+      read: "Try a passage from Bressler, Dunung or Georgia State on the Thilmany decision. For a second test, use Kikkoman’s expansion in southern Wisconsin.",
+      task: "Find the sentence that helps a student distinguish the benefit of having pulp on site from the benefit of being near customers. Can the same explanation account for Kikkoman’s choice of Jefferson?",
+      output: "One short assigned passage with page or section numbers, a free alternative and a question students can answer from the evidence.",
+      resources: ["thilmany", "bressler", "dunung", "gsu", "kikkoman"]
     },
     {
       date: "2027-01-20",
-      title: "Design a Fox Valley field visit",
-      read: "Read USC’s company briefing assignment. Then look up the Appleton and Penang operations in Plexus’s property table.",
-      task: "Imagine briefing the class on the bus to Plexus. What can students establish before they arrive? Write the question about sourcing or capacity that only someone at the company could answer.",
-      output: "A one-page briefing assignment, a possible host and guest, and an in-class substitute if a visit falls through.",
-      resources: ["usc", "plexus", "mida"]
+      title: "Walk the Fox River from Lawrence",
+      read: "Use Appleton’s Fox Trot Trail guide to locate Lock No. 2, the dam tender’s house and the former mills on Water Street. Open the Kaukauna Memory Project’s Industrial Kaukauna collection.",
+      task: "Plan an Appleton walk from campus. At each stop, ask students to sketch how water, power or materials moved and identify the work that movement required. Test the same exercise with a Kaukauna archive image.",
+      output: "A three-stop field sheet, an indoor archive version and one question for a possible mill worker or local historian.",
+      resources: ["trail", "memory", "eagle", "usc"]
     },
     {
       date: "2027-01-27",
-      title: "Teach the Kikkoman decision in 70 minutes",
-      read: "Set the two April 2024 announcements side by side. The state and the company describe different investment totals. Save the 2026 investor slide for the end.",
-      task: "Label each dollar figure with the site, period and conditions it covers. Have students recommend a location before seeing the later shipment date. What did that update establish, and what remains unknown?",
-      output: "A timed lesson with an opening decision, a two-document comparison and a closing revision.",
-      resources: ["kikkoman", "wisconsin", "shipments"]
+      title: "Why did NewPage close the Kimberly mill?",
+      read: "Read NewPage’s July 2008 announcement and the account on p. 6 of Industrial Worker. Track the price of purchased pulp, demand for printed advertising and the options open to workers.",
+      task: "Run a 70-minute case. Start with the choice to keep making coated paper in Kimberly or shift production. Read the labor account halfway through. Would reopening here shift layoffs to another town?",
+      output: "A timed lesson with a management recommendation, a worker response and one figure that could change either judgment.",
+      resources: ["newpage", "workers", "thilmany"]
     },
     {
       date: "2027-02-03",
-      title: "Test a business theory against Plexus and BYD",
-      read: "Use Singapore’s strategy critique on p. 6. Compare the company and Malaysian accounts of Penang. For BYD, date the plant announcement against China’s WTO challenge to the EU duties.",
-      task: "Pick one claim a textbook makes about where firms invest. What evidence would support it in Penang? Can it also explain BYD’s timing in Hungary? Identify the assumption you would revise.",
-      output: "Two short case prompts. For each, record a decision date, a competing explanation and one source students can challenge.",
-      resources: ["nus", "mida", "plexus", "byd", "wto"]
+      title: "Why did a Neenah company expand in Penang?",
+      read: "Start with Malaysia’s July 2024 account of Plexus’s sixth manufacturing facility. Then use the company’s later property table to compare its Appleton and Penang operations.",
+      task: "With another production order to place, what would you need to know about skilled labor, customers and spare capacity at each site? Test one explanation against a different company, such as BYD in Hungary.",
+      output: "Two short prompts: one on the expansion, one on what evidence would justify putting the next order in Appleton or Penang.",
+      resources: ["mida", "plexus", "nus", "byd", "wto"]
     },
     {
       date: "2027-02-10",
-      title: "Give the state a seat in the Daewoo case",
-      read: "Read MIT Sloan’s third set of study questions. Separate the consequences of rescuing Daewoo for the company, the industry and South Korea.",
-      task: "Vote once as an investor and once as the Korean government. Explain where your answers diverge or why they coincide. Decide what students need to know before they can defend either vote.",
-      output: "A 28-meeting spring outline placing Daewoo, the visit, the exams and the group project. Mark the reading period and May 31 holiday.",
-      resources: ["mit", "calendar"]
+      title: "Hear the Combined Locks paper trade case",
+      read: "In the 2009 trade hearing, read Appleton Coated’s Greg Savage on printed pp. 37–39 and Terry Hunley for the Chinese and Indonesian producers on pp. 127–130. Then read the commission’s 2010 finding.",
+      task: "Should coated sheets and paper rolls count as one market? Run the vote both ways. Compare the evidence for injury from imports with the evidence for a fall in demand for printed advertising.",
+      output: "A hearing brief and a 28-meeting spring outline locating the hearing, fieldwork, exams and group project around the reading period and May 31 holiday.",
+      resources: ["hearing", "trade-ruling", "mit", "calendar"]
     },
     {
       date: "2027-02-17",
-      title: "Trace one product from Andrew Commons",
-      read: "Read Jane Collins’s commodity-chain assignment. The Wisconsin students draw a map together, then each studies the conditions of work at one stage.",
-      task: "Try it with coffee or another item served on campus. Identify the people and firms at three stages, what each sells, and which price or working condition you would need evidence to explain.",
-      output: "A group project prompt with a shared map, an individual investigation, a source check and two milestones.",
-      resources: ["madison", "gsu"]
+      title: "Trace a paper product used in the Valley",
+      read: "Use a paper carton from Andrew Commons or the documented masking-tape backing from Kaukauna. Read Jane Collins’s assignment to see how students divide up a commodity chain.",
+      task: "Trace three stages and the people paid at each. Mark each link as documented or still unknown. For a historical environmental-cost project, use the DNR’s river monitoring and the trustees’ restoration record.",
+      output: "A shared map assignment, one individual investigation of working conditions, a source check and two milestones.",
+      resources: ["thilmany", "madison", "gsu", "river", "trustees"]
     },
     {
       date: "2027-02-24",
-      title: "Write an exam as a working inbox",
-      read: "Find “Mid-Term & Final Exams” in Minnesota’s London syllabus. Students answer five messages from colleagues seeking advice. Revisit the two accounts of Plexus’s operations.",
-      task: "Write one message from an Appleton plant manager and another from a Malaysian supplier. Change one fact about capacity or freight costs. Draft a strong reply and a plausible but weak one.",
-      output: "Two exam messages, a changed-fact follow-up and scoring criteria tested against the sample replies.",
-      resources: ["minnesota", "plexus", "mida"]
+      title: "Build an exam from two factory inboxes",
+      read: "Read the email exam in Minnesota’s London syllabus. Reopen Plexus’s property table and Malaysia’s account of the Penang expansion.",
+      task: "Draft a message from an Appleton manager and a reply from a Penang supplier about a delayed order. Give both the same lead times and freight quotes. Change one figure and decide whether to move the order.",
+      output: "Two exam messages with clearly marked hypothetical figures, sample replies and a scoring guide that rewards a justified change of mind.",
+      resources: ["plexus", "mida", "minnesota"]
     },
     {
       date: "2027-03-03",
-      title: "Rehearse the first two weeks",
-      read: "Reopen the April Kikkoman documents on a phone, in the order students will encounter them. Revisit USC’s company briefing before practicing the introduction.",
-      task: "Teach the opening decision aloud. Time the document comparison, try the prompt as a student and revise the point where it asks for information the documents do not supply.",
-      output: "Two weeks of readings and prompts ready to teach, a revised opening and a confirmed visit or alternative.",
-      resources: ["kikkoman", "wisconsin", "usc"]
+      title: "Rehearse Kaukauna and Kimberly",
+      read: "Open the Thilmany and NewPage documents on a phone. One company valued having pulp at the mill. The other explained the cost of buying it elsewhere.",
+      task: "Teach the decisions aloud. Let students argue for each plant before revealing what management did. Time the comparison and introduce the Kimberly workers’ account where it can change the discussion.",
+      output: "Two teaching-ready weeks with working links, a revised opening question and a field plan that works with or without a guest.",
+      resources: ["thilmany", "newpage", "workers", "trail", "memory"]
     },
     {
       date: "2027-03-10",
-      title: "Finish the syllabus and teaching handoff",
-      read: "Review the Lawrence course description and spring calendar beside the latest teaching draft. Follow the links a student will use for the first class and first assignment.",
-      task: "Reconcile dates and assessment instructions across the syllabus and course site. Choose one prompt to revisit after teaching it and specify the student work that will show whether it succeeded.",
-      output: "An approved reading list and syllabus, verified dates, and a short handoff note recording what to keep or revise next year.",
-      resources: ["lawrence", "calendar"]
+      title: "Finish the Fox Valley syllabus",
+      read: "Check the Lawrence course description and spring calendar against the draft. Follow the students’ route from the opening Kaukauna case to the field sheet and the Combined Locks hearing.",
+      task: "Read each assignment as a student. Record the evidence it requires and how it is graded. Mark each proposed guest or site visit as confirmed or provisional and attach its in-class alternative.",
+      output: "The syllabus, dated reading and assessment schedule, public source links and a handoff note for the next instructor.",
+      resources: ["lawrence", "calendar", "trail", "memory", "hearing"]
     }
   ],
   resources: [
+    {
+      id: "thilmany",
+      title: "Inside Kaukauna’s masking-tape supply chain",
+      source: "Ahlstrom · March 2024",
+      url: "https://www.ahlstrom.com/Media/releases/press-releases2/2024/ahlstrom-strengthens-its-support-to-the-tape-industry-by-expanding-the-production-of-creped-base-paper-in-the-usa/",
+      detail: "Read the first three paragraphs. Ahlstrom converted a Thilmany machine to make creped base paper for masking tape. Its 30,000-ton figure measures added annual capacity. Look for the company’s reasons for serving customers from this mill.",
+      group: "Fox Valley case files"
+    },
+    {
+      id: "eagle",
+      title: "Eagle Paper and Flouring Mill, Kaukauna",
+      source: "Wisconsin Historical Society · National Register record",
+      url: "https://www.wisconsinhistory.org/record/national-register/NR2457/600-thilmany-road",
+      detail: "The register traces an 1872 mill’s move from straw, rags and waste paper to ground wood pulp. Locate the island between the Fox River and the canal; consider why the choice of raw material mattered.",
+      group: "Fox Valley case files"
+    },
+    {
+      id: "trail",
+      title: "Fox Trot Trail: Appleton’s river industries on foot",
+      source: "City of Appleton · historic walking guide",
+      url: "https://appletondowntown.org/wp-content/uploads/2025/09/fox-trot-trail-book-v3proof-1.pdf",
+      detail: "Find stops 10, 13 and 14: Appleton Lock No. 2, the dam tender’s house and the former mills at 111 E. Water Street. Use the map to connect power, transport and work on a walk from Lawrence.",
+      group: "Fox Valley case files"
+    },
+    {
+      id: "memory",
+      title: "Industrial Kaukauna in the Memory Project",
+      source: "Kaukauna Public Library · digital local-history collection",
+      url: "https://kaukaunalibrary.org/memory-project/",
+      detail: "Follow the Memory Project collection link and search for Industrial Kaukauna. Record a photograph’s date, caption and visible evidence before drawing conclusions about work at the mill.",
+      group: "Fox Valley case files"
+    },
+    {
+      id: "newpage",
+      title: "NewPage announces the Kimberly mill shutdown",
+      source: "NewPage · SEC filing · July 2008",
+      url: "https://www.sec.gov/Archives/edgar/data/1329068/000118143108046314/rrd215059_25397.htm",
+      detail: "Read the company’s explanation for closing the mill. Compare its cost of purchased pulp, the machines available elsewhere and its account of demand for coated printing paper.",
+      group: "Fox Valley case files"
+    },
+    {
+      id: "workers",
+      title: "How the Kimberly workers challenged the closure",
+      source: "Industrial Worker · February/March 2009 · p. 6",
+      url: "https://archive.iww.org/PDF/IndustrialWorker/IWFebMarch09.pdf#page=6",
+      detail: "Separate the reporter’s argument from the comments of local workers and United Steelworkers leadership. Look for their disagreement over how to reopen one mill when other union jobs could be at stake.",
+      group: "Fox Valley case files"
+    },
+    {
+      id: "hearing",
+      title: "Combined Locks and the coated-paper trade hearing",
+      source: "U.S. International Trade Commission · October 2009",
+      url: "https://www.usitc.gov/trade_remedy/731_ad_701_cvd/investigations/2009/Certain%20Coated%20Paper%20Suitable%20for%20High-Quality%20Print%20Graphics%20Using%20Sheet-Fed%20Presses%20from%20China%20and%20Indonesia/Preliminary/conference_10-14-09.pdf",
+      detail: "Read Greg Savage of Appleton Coated on printed pp. 37–39 and Terry Hunley for the Chinese and Indonesian producers on pp. 127–130. Compare how each defines the market for sheets and rolls.",
+      group: "Fox Valley case files"
+    },
+    {
+      id: "trade-ruling",
+      title: "What the commission decided on coated paper",
+      source: "U.S. International Trade Commission · November 2010",
+      url: "https://www.usitc.gov/publications/701_731/pub4192.pdf",
+      detail: "Read the opening paragraph of Views of the Commission. The majority found a threat of material injury. Search for “natural premium” to test the competing explanations for the difference in prices.",
+      group: "Fox Valley case files"
+    },
+    {
+      id: "river",
+      title: "Lower Fox River PCB monitoring",
+      source: "Wisconsin Department of Natural Resources",
+      url: "https://dnr.wisconsin.gov/topic/FoxRiver/LTM.html",
+      detail: "Read the fish, water and sediment measures for this historical cleanup. Which measure would establish recovery for a family that catches and eats fish from the river?",
+      group: "Fox Valley case files"
+    },
+    {
+      id: "trustees",
+      title: "How the Lower Fox River restoration funds are used",
+      source: "Fox River/Green Bay Natural Resource Trustee Council",
+      url: "https://www.foxrivernrda.org/trustee-counciltrustees/",
+      detail: "Read how the Oneida Nation, Menominee Indian Tribe, Wisconsin DNR and U.S. Fish and Wildlife Service decide how to restore injured resources. Contrast the restoration spending with the costs recorded by a manufacturer.",
+      group: "Fox Valley case files"
+    },
+    {
+      id: "plexus",
+      title: "Plexus’s manufacturing footprint",
+      source: "Plexus · 2026 Form 10-K",
+      url: "https://www.sec.gov/Archives/edgar/data/785786/000078578626000067/plxs-20261003.htm",
+      detail: "In Part I, Item 2, Properties, compare the listed functions and floor areas for Appleton and Penang. Explain what the table can tell you about capacity and what it leaves open.",
+      group: "Fox Valley case files"
+    },
+    {
+      id: "mida",
+      title: "Penang’s case for the Plexus expansion",
+      source: "Malaysian Investment Development Authority",
+      url: "https://www.mida.gov.my/media-release/plexus-breaks-ground-on-sixth-manufacturing-facility-part-of-rm1-billion-expansion-in-malaysia/",
+      detail: "Read how Malaysia’s investment agency describes the sixth facility. Which public benefits enter its account of the decision?",
+      group: "Fox Valley case files"
+    },
     {
       id: "duncombe",
       title: "Marketing Strategy",
@@ -176,7 +272,7 @@ window.STUDY_PLAN = {
       source: "Kikkoman · April 2024",
       url: "https://www.kikkoman.com/en/news/2024/20240424_507.html",
       detail: "Read the company’s reasons for choosing the site. Decide which of those reasons distinguishes Jefferson from expanding the existing Walworth plant.",
-      group: "Case documents"
+      group: "Comparison cases"
     },
     {
       id: "wisconsin",
@@ -184,7 +280,7 @@ window.STUDY_PLAN = {
       source: "State of Wisconsin · April 2024",
       url: "https://content.govdelivery.com/accounts/WIGOV/bulletins/3977ae5",
       detail: "Trace which sites the $800 million investment covers and what the company must do to earn up to $15.5 million in state tax credits.",
-      group: "Case documents"
+      group: "Comparison cases"
     },
     {
       id: "shipments",
@@ -192,23 +288,7 @@ window.STUDY_PLAN = {
       source: "Kikkoman · November 2026 investor presentation",
       url: "https://www.kikkoman.com/en/finance/assets/info202703_2q_e.pdf#page=37",
       detail: "Slide 37 records the October shipment start and the planned ten-year investment. Use it after making the 2024 decision. What else would you need to establish profitability?",
-      group: "Case documents"
-    },
-    {
-      id: "plexus",
-      title: "Plexus’s manufacturing footprint",
-      source: "Plexus · 2026 Form 10-K",
-      url: "https://www.sec.gov/Archives/edgar/data/785786/000078578626000067/plxs-20261003.htm",
-      detail: "In Part I, Item 2, Properties, compare the listed functions and floor areas for Appleton and Penang. Explain what the table can tell you about capacity and what it leaves open.",
-      group: "Case documents"
-    },
-    {
-      id: "mida",
-      title: "Penang’s case for the Plexus expansion",
-      source: "Malaysian Investment Development Authority",
-      url: "https://www.mida.gov.my/media-release/plexus-breaks-ground-on-sixth-manufacturing-facility-part-of-rm1-billion-expansion-in-malaysia/",
-      detail: "Read how Malaysia’s investment agency describes the sixth facility. Which public benefits enter its account of the decision?",
-      group: "Case documents"
+      group: "Comparison cases"
     },
     {
       id: "byd",
@@ -216,7 +296,7 @@ window.STUDY_PLAN = {
       source: "BYD · December 2023",
       url: "https://media.byd.com/byd-to-build-a-new-energy-passenger-vehicle-factory-in-hungary-for-localised-production-in-europe/?lang=eng",
       detail: "Date the Szeged announcement. Which advantages did BYD publicly claim for local production before the EU imposed definitive countervailing duties?",
-      group: "Case documents"
+      group: "Comparison cases"
     },
     {
       id: "wto",
@@ -224,7 +304,7 @@ window.STUDY_PLAN = {
       source: "World Trade Organization · dispute DS630",
       url: "https://www.wto.org/english/tratop_e/dispu_e/cases_e/ds630_e.htm",
       detail: "Use the consultations timeline to distinguish the final duties from earlier signals that BYD might have considered. Identify a claim that chronology alone cannot settle.",
-      group: "Case documents"
+      group: "Comparison cases"
     },
     {
       id: "calendar",
