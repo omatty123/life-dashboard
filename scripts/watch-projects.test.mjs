@@ -16,7 +16,7 @@ const boardProjects = parseBoardProjects(
 );
 
 test("parses the current board project registry", () => {
-  assert.equal(boardProjects.length, 69);
+  assert.equal(boardProjects.length, 70);
   assert(collectBoardSignals(boardProjects).repos.has("omatty123/minds"));
   assert(collectBoardSignals(boardProjects).repos.has("omatty123/october-four"));
   assert(collectBoardSignals(boardProjects).repos.has("omatty123/higher-education-finance-101"));
