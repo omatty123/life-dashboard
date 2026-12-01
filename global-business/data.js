@@ -283,6 +283,30 @@ window.STUDY_PLAN = {
       group: "Syllabi"
     },
     {
+      id: "wisconsin-ib200",
+      title: "Introduction to International Business",
+      source: "UW–Madison · INTL BUS 200 · Summer 2019 sample syllabus",
+      url: "https://d1fakeqomob6oa.cloudfront.net/wp-content/uploads/sites/46/2020/02/IB-200-sample-summer-syllabus.pdf",
+      detail: "Undergraduate survey of global markets, trade policy, investment and cultural differences. Pairs find a company or country example beyond the readings and lead a ten-minute discussion. The midterm and final together count for 75%.",
+      group: "Regional syllabi"
+    },
+    {
+      id: "uchicago-econ27000",
+      title: "International Economics",
+      source: "University of Chicago · ECON 27000 · Undergraduate economics",
+      url: "https://felix-tintelnot.wdfiles.com/local--files/teaching/Econ%2027000%20syllabus.pdf",
+      detail: "A trade-focused comparison. Students use data to examine two products affected by U.S.–China trade policy, one subject to tariffs and another to export restrictions. This empirical project counts for 10%. Problem sets and two exams account for the rest.",
+      group: "Regional syllabi"
+    },
+    {
+      id: "northwestern-intl460",
+      title: "International Business Strategy",
+      source: "Northwestern University · Kellogg · INTL 460 · Fall 2008",
+      url: "https://www.kellogg.northwestern.edu/~/media/Files/Departments/international/curriculum/INTL460_spulber.ashx",
+      detail: "A graduate strategy elective on how firms enter foreign markets through exporting, contracts, alliances or direct investment. Students complete two case analyses, a take-home midterm and an in-class final. Each counts for 25%.",
+      group: "Regional syllabi"
+    },
+    {
       id: "bressler",
       title: "Introduction to International Business",
       source: "Martin S. Bressler · Academic Media Solutions",
