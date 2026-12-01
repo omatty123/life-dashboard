@@ -245,3 +245,22 @@ main:focus, h2[tabindex="-1"]:focus { outline: none; }
   h2, h3 { break-after: avoid; }
   .shelf-group { margin-top: 1rem; }
 }
+
+#learning-outcomes { scroll-margin-top: 4rem; }
+.outcome-table { width: 100%; border-collapse: collapse; font: inherit; line-height: 1.5; }
+.outcome-table caption { text-align: left; font-weight: 700; padding: .8rem 0; }
+.outcome-table th, .outcome-table td { text-align: left; vertical-align: top; padding: .8rem .65rem; border-top: 1px solid #bbb; }
+.outcome-table th[scope="row"] { width: 20%; }
+.outcome-table td:last-child { width: 29%; }
+.outcome-table th span, .outcome-table th a { display: block; font-size: .92em; font-weight: 400; }
+.outcome-table th a { margin-top: .35rem; }
+.outcome-table ul { margin: 0; padding-left: 1.05rem; }
+.outcome-table li + li { margin-top: .35rem; }
+@media (max-width: 700px) {
+  .outcome-table, .outcome-table tbody, .outcome-table tr, .outcome-table caption { display: block; }
+  .outcome-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .outcome-table tr { padding: 1rem 0; border-top: 1px solid #bbb; }
+  .outcome-table th[scope="row"], .outcome-table td, .outcome-table td:last-child { display: block; width: auto; padding: 0; border: 0; }
+  .outcome-table td { margin-top: .65rem; }
+  .outcome-table td:last-child::before { content: "Textbooks and readings"; display: block; font-weight: 700; }
+}

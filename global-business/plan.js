@@ -130,7 +130,8 @@
 
   function route(moveFocus) {
     const hash = location.hash;
-    const onShelf = hash === "#materials";
+    const showOutcomes = hash === "#learning-outcomes";
+    const onShelf = hash === "#materials" || showOutcomes;
     const week = weeks.find(week => weekHash(week) === hash) || upcomingWeek();
     byId("plan-view").hidden = onShelf;
     byId("shelf-view").hidden = !onShelf;
@@ -139,7 +140,12 @@
     if (onShelf) displayShelf();
     else displayWeek(week);
     document.title = (onShelf ? "Materials" : week.title) + " · Global Business";
-    if (moveFocus) {
+    if (showOutcomes) {
+      const outcomes = byId("learning-outcomes");
+      outcomes.open = true;
+      if (moveFocus) outcomes.querySelector("summary").focus({preventScroll: true});
+      outcomes.scrollIntoView({block: "start"});
+    } else if (moveFocus) {
       const target = byId(onShelf ? "shelf-heading" : "week-title");
       target.focus({preventScroll: true});
       byId("main-content").scrollIntoView({block: "start"});
