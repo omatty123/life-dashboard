@@ -179,6 +179,46 @@ window.STUDY_PLAN = {
       group: "Fox Valley case files"
     },
     {
+      id: "georgetown-intl-business",
+      title: "International Business",
+      source: "Georgetown University · STRT 261 · Summer 2023",
+      url: "https://web.archive.org/web/20240706112855id_/https://static.scs.georgetown.edu/upload/files/syllabi/term_202320/course_STRT-261/section_20/STRT-261-20_1_1.pdf",
+      detail: "An entry-level survey of trade, investment and foreign market entry. Cases draw on China, India and Brazil.",
+      group: "Syllabi"
+    },
+    {
+      id: "usc-intl-commerce",
+      title: "Learning About International Commerce",
+      source: "University of Southern California · Marshall · BUAD 104 · Spring 2023",
+      url: "https://web.archive.org/web/20250318125544id_/https://web-app.usc.edu/soc/syllabus/20231/14489.pdf",
+      detail: "First-year business students prepare for a field study in Madrid and present a final group project using evidence from classes and site visits.",
+      group: "Syllabi"
+    },
+    {
+      id: "texas-intl-business",
+      title: "Foundations of International Business",
+      source: "University of Texas at Austin · McCombs · IB 320F · Fall 2019",
+      url: "https://utdirect.utexas.edu/apps/student/coursedocs/nlogon/download/9712004/",
+      detail: "A survey for non-business majors. The course moves from trade, currencies and political risk to exporting, sourcing, licensing and franchising.",
+      group: "Syllabi"
+    },
+    {
+      id: "florida-intl-business",
+      title: "International Business",
+      source: "University of Florida · Warrington · GEB 3373 · Fall 2024",
+      url: "https://asset.warrington.ufl.edu/syllabi/20248_GEB3373_International%20Business_ALL%20SECTIONS_Phalin%2C%20A.pdf",
+      detail: "Students study 13 countries or regions. In a semester-long simulation, teams manage a medical-device company serving the United States, China and Germany.",
+      group: "Syllabi"
+    },
+    {
+      id: "stern-global-business-environment",
+      title: "Global Business Environment",
+      source: "New York University · Stern · C45.0011 · Fall 2001",
+      url: "https://pages.stern.nyu.edu/~bkatz/C45_0011.html",
+      detail: "An archival undergraduate syllabus covering international trade, exchange rates and multinational firms. Cases examine German reunification and Shell’s operations in Nigeria.",
+      group: "Syllabi"
+    },
+    {
       id: "duncombe",
       title: "Marketing Strategy",
       source: "David Eliot Duncombe · UW Oshkosh · 2019",
