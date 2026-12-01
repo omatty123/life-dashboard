@@ -176,6 +176,11 @@ main:focus, h2[tabindex="-1"]:focus { outline: none; }
   color: var(--ink);
   font-size: 1rem;
 }
+.syllabus-comparison { background: white; color: var(--ink); padding: .85rem 1.1rem; margin: 0 0 1.25rem; border: 1px solid var(--line); font-family: var(--sans); }
+.syllabus-comparison summary { cursor: pointer; font-weight: 700; }
+.syllabus-comparison p, .syllabus-comparison dl { max-width: 78ch; margin: .85rem 0; line-height: 1.5; }
+.syllabus-comparison dt { margin-top: 1rem; font-weight: 700; }
+.syllabus-comparison dd { margin: .15rem 0 0; }
 #shelf-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 2rem; }
 .shelf-group { background: var(--white); padding: 1.25rem clamp(1.1rem, 2.5vw, 2rem) .4rem; border-top: 2px solid var(--red); }
 .shelf-group h3 { padding-bottom: .7rem; border-bottom: 1px solid var(--line); font: 700 1.4rem/1.2 var(--sans); letter-spacing: -.035em; }
