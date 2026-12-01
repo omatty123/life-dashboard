@@ -179,44 +179,52 @@ window.STUDY_PLAN = {
       group: "Fox Valley case files"
     },
     {
+      id: "wisconsin-ib200",
+      title: "International Business",
+      source: "UW–Madison · Wisconsin School of Business · INTL BUS 200 · Spring 2024",
+      url: "https://www.studocu.com/en-us/document/university-of-wisconsin-madison/international-business/ib-200-spring-2024-syllabus/89858282",
+      detail: "The course requires one introductory economics course or participation in the undergraduate business exchange. Students follow a firm from choosing a foreign market to organizing imports, exports, logistics and marketing. They present in pairs, participate in discussion sections and debrief a simulation. Two midterms and a final make up 72% of the grade.",
+      group: "Six undergraduate syllabi"
+    },
+    {
       id: "georgetown-intl-business",
       title: "International Business",
-      source: "Georgetown University · STRT 261 · Summer 2023",
-      url: "https://web.archive.org/web/20240706112855id_/https://static.scs.georgetown.edu/upload/files/syllabi/term_202320/course_STRT-261/section_20/STRT-261-20_1_1.pdf",
-      detail: "An entry-level survey of trade, investment and foreign market entry. Cases draw on China, India and Brazil.",
-      group: "Syllabi"
+      source: "Georgetown · McDonough · STRT 3260 · Summer 2025",
+      url: "https://web.archive.org/web/20250521182323id_/https://d372kicx7ya6yg.cloudfront.net/upload/files/syllabi/term_202520/course_STRT-3260/section_20/STRT-3260-20.pdf",
+      detail: "This entry-level survey teaches trade, investment and market entry through cases from China, India and Brazil. Students write a short paper worth 20% of the grade. The midterm and final each count for 40%.",
+      group: "Six undergraduate syllabi"
     },
     {
       id: "usc-intl-commerce",
       title: "Learning About International Commerce",
-      source: "University of Southern California · Marshall · BUAD 104 · Spring 2023",
-      url: "https://web.archive.org/web/20250318125544id_/https://web-app.usc.edu/soc/syllabus/20231/14489.pdf",
-      detail: "First-year business students prepare for a field study in Madrid and present a final group project using evidence from classes and site visits.",
-      group: "Syllabi"
+      source: "USC Marshall · BUAD 104 · Spring 2025",
+      url: "https://www.studocu.com/en-us/document/university-of-southern-california/language-and-society/buad-104-linc-program-syllabus-international-commerce-in-japan-spring-2025/131992253",
+      detail: "First-year business majors study how firms operate in Japan. Teams present on a current issue in Tokyo and brief classmates on a company before visiting it. Each student participates in discussions and writes a reflection. Students must pass every component, including the group field exercises and final project, to earn credit.",
+      group: "Six undergraduate syllabi"
     },
     {
       id: "texas-intl-business",
       title: "Foundations of International Business",
-      source: "University of Texas at Austin · McCombs · IB 320F · Fall 2019",
-      url: "https://utdirect.utexas.edu/apps/student/coursedocs/nlogon/download/9712004/",
-      detail: "A survey for non-business majors. The course moves from trade, currencies and political risk to exporting, sourcing, licensing and franchising.",
-      group: "Syllabi"
-    },
-    {
-      id: "florida-intl-business",
-      title: "International Business",
-      source: "University of Florida · Warrington · GEB 3373 · Fall 2024",
-      url: "https://asset.warrington.ufl.edu/syllabi/20248_GEB3373_International%20Business_ALL%20SECTIONS_Phalin%2C%20A.pdf",
-      detail: "Students study 13 countries or regions. In a semester-long simulation, teams manage a medical-device company serving the United States, China and Germany.",
-      group: "Syllabi"
+      source: "UT Austin · McCombs · IB 320F · Spring 2026",
+      url: "https://utdirect.utexas.edu/apps/student/coursedocs/courses/nlogon/download/16999620/",
+      detail: "A foundations survey for students outside the BBA, with 45 college credits required. Students study firm strategy, trade, currencies and investment. The best three of four multiple-choice exams count for 70%. Case exercises, reading quizzes and in-class polls each count for 10%.",
+      group: "Six undergraduate syllabi"
     },
     {
       id: "stern-global-business-environment",
       title: "Global Business Environment",
-      source: "New York University · Stern · C45.0011 · Fall 2001",
+      source: "NYU Stern · C45.0011 · Fall 2001",
       url: "https://pages.stern.nyu.edu/~bkatz/C45_0011.html",
-      detail: "An archival undergraduate syllabus covering international trade, exchange rates and multinational firms. Cases examine German reunification and Shell’s operations in Nigeria.",
-      group: "Syllabi"
+      detail: "This historical foundation for later international business electives required introductory microeconomics and macroeconomics. Teams wrote three analyses of one country, moving from trade to finance to the environment for multinational firms. The analyses counted for about 24%, three exams for 69% and discussion for 7%.",
+      group: "Six undergraduate syllabi"
+    },
+    {
+      id: "florida-intl-business",
+      title: "International Business",
+      source: "University of Florida · Warrington · GEB 3373 · Spring 2026",
+      url: "https://asset.warrington.ufl.edu/syllabi/20261_GEB3373_International%20Business_All_Phalin%2C%20A.pdf",
+      detail: "Florida identifies this as a junior/senior course and requires principles of management and marketing. Students compare national business environments, then run competing medical-testing-device firms in a simulation. Teams use market data to make production, marketing, finance and product-development decisions. The simulation counts for 30% and three individual exams for 45%.",
+      group: "Six undergraduate syllabi"
     },
     {
       id: "duncombe",
@@ -281,14 +289,6 @@ window.STUDY_PLAN = {
       url: "https://umabroad.umn.edu/sites/umabroad.umn.edu/files/documents/lndn3261_busn3388-syllabus-principles-international-business.pdf",
       detail: "Find “Mid-Term & Final Exams.” Each open-book exam asks for five email replies. Identify what a colleague could actually do after receiving a strong answer.",
       group: "Syllabi"
-    },
-    {
-      id: "wisconsin-ib200",
-      title: "Introduction to International Business",
-      source: "UW–Madison · INTL BUS 200 · Summer 2019 sample syllabus",
-      url: "https://d1fakeqomob6oa.cloudfront.net/wp-content/uploads/sites/46/2020/02/IB-200-sample-summer-syllabus.pdf",
-      detail: "Undergraduate survey of global markets, trade policy, investment and cultural differences. Pairs find a company or country example beyond the readings and lead a ten-minute discussion. The midterm and final together count for 75%.",
-      group: "Regional syllabi"
     },
     {
       id: "uchicago-econ27000",
